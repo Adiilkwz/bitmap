@@ -1,7 +1,7 @@
 package cli
 
 import (
-	"bitmap/internal/config"
+	"bitmap/internal_old/config"
 	"flag"
 	"fmt"
 )

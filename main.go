@@ -1,8 +1,8 @@
 package main
 
 import (
-	"bitmap/internal/cli"
-	"bitmap/internal/parser"
+	"bitmap/internal_old/cli"
+	"bitmap/internal_old/parser"
 	"fmt"
 	"os"
 )

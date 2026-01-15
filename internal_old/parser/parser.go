@@ -1,7 +1,7 @@
 package parser
 
 import (
-	"bitmap/internal/config"
+	"bitmap/internal_old/config"
 	"strings"
 )
 
