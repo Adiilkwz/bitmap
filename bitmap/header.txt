@@ -1,0 +1,8 @@
+[0:2] - FileType
+[2:6] - FileSizeinBytes
+[10:14] - HeaderSize
+[14:18] - DibHeaderSize
+[18:22] - widthinpixels int(int32(binary.LittleEndian.Uint32(header[18:22])))
+[22:26] - heightinpixels
+[28:30] - PixelSizeInBits fmt.Println(int16(binary.LittleEndian.Uint16(header[28:30])))
+[34:38] - ImageSizeInBytes

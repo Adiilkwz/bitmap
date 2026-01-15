@@ -1,0 +1,33 @@
+package main
+
+import (
+	"bitmap/internal/cli"
+	"bitmap/internal/parser"
+	"fmt"
+	"os"
+)
+
+func main() {
+	// flags := cli.ParseFlags()
+	// if len(os.Args) > 2 {
+	// 	cli.Usage()
+	// 	return
+	// }
+	args := os.Args[1]
+	data, err := parser.ParseArgs(os.Args[2:])
+	if err != nil {
+		return
+	}
+	fmt.Println(data)
+	switch args {
+	case "header":
+		cli.HeaderInfo("sample.bmp")
+	case "apply":
+		// switch data {
+		// case mirror
+		//  	fmt.Println(" ")
+		// default
+		// 	fmt.Println(" ")
+		fmt.Println("apply")
+	}
+}
