@@ -26,7 +26,7 @@ func HeaderInfo(filename string) {
 	widthinpixels := int(int32(binary.LittleEndian.Uint32(header[18:22])))
 	heightinpixels := int(int32(binary.LittleEndian.Uint32(header[22:26])))
 	pixelsizeinbits := int(int16(binary.LittleEndian.Uint16(header[28:30])))
-	imagesizeinbytes := int(int16(binary.LittleEndian.Uint16(header[34:38])))
+	imagesizeinbytes := int(int32(binary.LittleEndian.Uint32(header[34:38])))
 
 	fmt.Println("BMP HEADER:", "\n- FileType", filetype, "\n- FileSizeInBytes:", filesizeinbytes, "\n- Headersize", headersize,
 		"\nDIB Header:", "\n- DibHeaderSize", dibheadersize, "\n- WidthInPixels", widthinpixels, "\n- HeightInPixels", heightinpixels, "\n- PixelSizeInBits", pixelsizeinbits,

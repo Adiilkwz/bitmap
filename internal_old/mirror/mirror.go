@@ -1,7 +1,7 @@
 package mirror
 
 import (
-	"bitmap/internal/cli"
+	"bitmap/internal_old/cli"
 	"encoding/binary"
 	"fmt"
 	"os"
