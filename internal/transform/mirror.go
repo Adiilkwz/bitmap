@@ -5,19 +5,13 @@ import (
 	"log"
 )
 
-func Mirror(direction string) {
-	matrix := [][]int{
-		{1, 1, 1, 1, 1},
-		{1, 1, 1, 1, 1},
-		{2, 2, 2, 2, 2},
-		{0, 0, 0, 0, 0},
-		{0, 0, 0, 0, 0},
-	}
-
+func Mirror(matrix [][]byte, direction string) [][]byte {
 	if direction == "horizontal" || direction == "h" || direction == "horizontally" || direction == "hor" {
 		for i := 0; i < len(matrix); i++ {
 			matrix[i] = uutils.Reverse(matrix[i])
 		}
+
+		return matrix
 	}
 
 	if direction == "vertical" || direction == "v" || direction == "vertically" || direction == "ver" {
@@ -26,8 +20,10 @@ func Mirror(direction string) {
 			matrix[i], matrix[j] = matrix[j], matrix[i]
 			j--
 		}
+
+		return matrix
 	}
 
-	log.Fatal("Didn`t provided direction")
-
+	log.Fatal("Error: Didn`t provided a direction to rotating")
+	return nil
 }

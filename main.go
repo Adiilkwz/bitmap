@@ -2,6 +2,7 @@ package main
 
 import (
 	"bitmap/internal/bmp"
+	"bitmap/internal/transform"
 	"fmt"
 )
 
@@ -31,7 +32,8 @@ func main() {
 	fileheader, dibheader, pixels, _ := bmp.ReadBMP("sample.bmp")
 	fmt.Println(fileheader)
 	fmt.Println(dibheader)
-	fmt.Println(pixels[1])
+	// fmt.Println(pixels)
+	fmt.Println(transform.Mirror(pixels, "v"))
 	// fmt.Println("BMP Header:")
 	// fmt.Println(string(fileheader.FileType[0]) + string(fileheader.FileType[1]))
 	// fmt.Println(fileheader.FileSizeInBytes)
