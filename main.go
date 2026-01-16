@@ -1,11 +1,6 @@
 package main
 
-import (
-	"bitmap/internal_old/cli"
-	"bitmap/internal_old/parser"
-	"fmt"
-	"os"
-)
+import "bitmap/internal/transform"
 
 func main() {
 	// flags := cli.ParseFlags()
@@ -13,21 +8,22 @@ func main() {
 	// 	cli.Usage()
 	// 	return
 	// }
-	args := os.Args[1]
-	data, err := parser.ParseArgs(os.Args[2:])
-	if err != nil {
-		return
-	}
-	fmt.Println(data)
-	switch args {
-	case "header":
-		cli.HeaderInfo("sample.bmp")
-	case "apply":
-		// switch data {
-		// case mirror
-		//  	fmt.Println(" ")
-		// default
-		// 	fmt.Println(" ")
-		fmt.Println("apply")
-	}
+	//args := os.Args[1]
+	//data, err := parser.ParseArgs(os.Args[2:])
+	//if err != nil {
+	//	return
+	//}
+	//fmt.Println(data)
+	//switch args {
+	//case "header":
+	//	cli.HeaderInfo("sample.bmp")
+	//case "apply":
+	//	// switch data {
+	//	// case mirror
+	//	//  	fmt.Println(" ")
+	//	// default
+	//	// 	fmt.Println(" ")
+	//	fmt.Println("apply")
+	//}
+	transform.Mirror("h")
 }
