@@ -6,3 +6,5 @@
 [22:26] - heightinpixels
 [28:30] - PixelSizeInBits fmt.Println(int16(binary.LittleEndian.Uint16(header[28:30])))
 [34:38] - ImageSizeInBytes
+
+115 15 138 116 15 136 116 15 135 112 25 0 0]
