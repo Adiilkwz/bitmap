@@ -2,7 +2,6 @@ package main
 
 import (
 	"bitmap/internal/bmp"
-	"bitmap/internal/command"
 	"bitmap/internal/filter"
 	"fmt"
 )
@@ -21,8 +20,11 @@ func main() {
 	// fmt.Println(blue[0])
 	// fmt.Println(len(pixels))
 	// fmt.Println(pixels)
-	blue := filter.FilterBlue(pixels)
+	// blue := filter.FilterBlue(pixels)
+	// green := filter.FilterGreen(pixels)
+	red := filter.FilterRed(pixels)
 	// fmt.Println(blue)
-	command.PrintHeader(fileHeader, DIBHeader)
-	bmp.WriteBMP("bigsampleblue.bmp", fileHeader, DIBHeader, blue)
+	// bmp.WriteBMP("sampleblue.bmp", fileHeader, DIBHeader, blue)
+	// bmp.WriteBMP("samplegreen.bmp", fileHeader, DIBHeader, green)
+	bmp.WriteBMP("samplered.bmp", fileHeader, DIBHeader, red)
 }
