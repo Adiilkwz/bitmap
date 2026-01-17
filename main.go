@@ -2,11 +2,16 @@ package main
 
 import (
 	"bitmap/internal/bmp"
+	"bitmap/internal/command"
 	"bitmap/internal/filter"
+	"fmt"
 )
 
 func main() {
-	fileheader, dibheader, pixels, _ := bmp.ReadBMP("sample.bmp")
+	data, err := bmp.ReadBMP("bigsample.bmp")
+	if err != nil {
+		fmt.Println(err.Error())
+	}
 	// fmt.Println(fileheader)
 	// fmt.Println(dibheader)
 	// fmt.Println(pixels)
@@ -15,6 +20,9 @@ func main() {
 	// blue := (filter.FilterBlue(pixels))
 	// fmt.Println(blue[0])
 	// fmt.Println(len(pixels))
-	blue := filter.FilterBlue(pixels)
-	bmp.WriteBMP("sample1_blue_", fileheader, dibheader, blue)
+	// fmt.Println(pixels)
+	data.Pixels = filter.FilterBlue(data.Pixels)
+	// fmt.Println(blue)
+	command.PrintHeader(data.FileHeader, data.DIBHeader)
+	bmp.WriteBMP("bigsampleblue.bmp", data)
 }

@@ -57,10 +57,10 @@ func validateFileSize(data []byte) error {
 		return internal.ErrDeclaredSizeMismatch
 	}
 
-	dibHeaderSize := binary.LittleEndian.Uint32(data[14:18])
-	if dibHeaderSize != 40 {
-		return internal.ErrDIBInvalidSize
-	}
+	// dibHeaderSize := binary.LittleEndian.Uint32(data[14:18])
+	// if dibHeaderSize != 40 {
+	// 	return internal.ErrDIBInvalidSize
+	// }
 
 	return nil
 }

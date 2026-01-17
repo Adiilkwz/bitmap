@@ -1,13 +1,14 @@
 package filter
 
-func FilterBlue(pixels [][]byte) [][]byte {
+import (
+	"bitmap/internal/image"
+)
+
+func FilterBlue(pixels [][]image.Pixel) [][]image.Pixel {
 	for i := 0; i < len(pixels); i++ {
 		for j := 0; j < len(pixels[i]); j++ {
-			if j%3 == 0 {
-				continue
-			} else {
-				pixels[i][j] = 0
-			}
+			pixels[i][j].G = 0
+			pixels[i][j].R = 0
 		}
 	}
 	return pixels

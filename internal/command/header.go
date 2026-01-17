@@ -9,7 +9,7 @@ func PrintHeader(bh *bmp.BitmapFileHeader, dh *bmp.DIBHeader) {
 	fmt.Println("BMP Header:")
 	fmt.Printf("- FileType %s\n", string(bh.FileType[0])+string(bh.FileType[1]))
 	fmt.Printf("- FileSizeInBytes %d\n", bh.FileSizeInBytes)
-	fmt.Printf("- HeaderSize) %d\n", bh.HeaderSize)
+	fmt.Printf("- HeaderSize %d\n", bh.HeaderSize)
 	fmt.Println("DIB Header:")
 	fmt.Printf("- DibHeaderSize %d\n", dh.DibHeaderSize)
 	fmt.Printf("- WidthInPixels %d\n", dh.WidthInPixels)

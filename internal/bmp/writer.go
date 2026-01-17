@@ -6,24 +6,31 @@ import (
 	"os"
 )
 
-func WriteBMP(filename string, bh *BitmapFileHeader, dh *DIBHeader, pixels [][]byte) error {
+func WriteBMP(filename string, data *BMPData) error {
+	// TODO менять данные в хедере в зависимости от размера матрицы
 	file, err := os.Create(filename)
 	if err != nil {
 		return err
 	}
 	defer file.Close()
 
-	if err := binary.Write(file, binary.LittleEndian, bh); err != nil {
+	if err := binary.Write(file, binary.LittleEndian, data.FileHeader); err != nil {
 		return err
 	}
-	if err := binary.Write(file, binary.LittleEndian, dh); err != nil {
+	if err := binary.Write(file, binary.LittleEndian, data.DIBHeader); err != nil {
 		return err
 	}
 
-	respixel := uutils.Slice(pixels)
+	if len(data.ExtraHeaderBytes) > 0 {
+		if _, err := file.Write(data.ExtraHeaderBytes); err != nil {
+			return err
+		}
+	}
+
+	respixel := uutils.Slice(data.Pixels)
 
 	if _, err := file.Write(respixel); err != nil {
-		panic(err)
+		return err
 	}
 
 	return nil

@@ -1,5 +1,9 @@
 package uutils
 
+import (
+	"bitmap/internal/image"
+)
+
 func Reverse(slice []byte) []byte {
 	result := make([]byte, 0, len(slice))
 
@@ -10,20 +14,42 @@ func Reverse(slice []byte) []byte {
 	return result
 }
 
-func RowSplit(data []byte, rowsize int) [][]byte {
-	var matrixPixels [][]byte
+func RowSplit(data []byte, rowsize int, imageWidth int) [][]image.Pixel {
+	var matrixPixels [][]image.Pixel
 
 	for i := 0; i+rowsize <= len(data); i += rowsize {
-		matrixPixels = append(matrixPixels, data[i:i+rowsize])
+		pixels := make([]image.Pixel, imageWidth)
+		for j := 0; j+2 < rowsize; j += 3 {
+			pixels[j/3] = image.NewPixel(data[i+j+2], data[i+j+1], data[i+j])
+		}
+		matrixPixels = append(matrixPixels, pixels)
 	}
 
 	return matrixPixels
 }
 
-func Slice(data [][]byte) []byte {
-	var result []byte
-	for _, r := range data {
-		result = append(result, r...)
+func Slice(data [][]image.Pixel) []byte {
+	if len(data) == 0 {
+		return []byte{}
 	}
+
+	width := len(data[0])
+	height := len(data)
+
+	rowSize := ((width*3 + 3) / 4) * 4
+	paddingSize := rowSize - width*3
+
+	result := make([]byte, 0, rowSize*height)
+	padding := make([]byte, paddingSize)
+
+	for _, row := range data {
+		for _, pixel := range row {
+			result = append(result, pixel.B)
+			result = append(result, pixel.G)
+			result = append(result, pixel.R)
+		}
+		result = append(result, padding...)
+	}
+
 	return result
 }
