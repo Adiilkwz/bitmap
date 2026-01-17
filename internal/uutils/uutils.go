@@ -9,3 +9,21 @@ func Reverse(slice []byte) []byte {
 
 	return result
 }
+
+func RowSplit(data []byte, rowsize int) [][]byte {
+	var matrixPixels [][]byte
+
+	for i := 0; i+rowsize <= len(data); i += rowsize {
+		matrixPixels = append(matrixPixels, data[i:i+rowsize])
+	}
+
+	return matrixPixels
+}
+
+func Slice(data [][]byte) []byte {
+	var result []byte
+	for _, r := range data {
+		result = append(result, r...)
+	}
+	return result
+}

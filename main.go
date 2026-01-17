@@ -2,36 +2,19 @@ package main
 
 import (
 	"bitmap/internal/bmp"
-	"bitmap/internal/command"
+	"bitmap/internal/filter"
 )
 
 func main() {
-	// flags := cli.ParseFlags()
-	// if len(os.Args) > 2 {
-	// 	cli.Usage()
-	// 	return
-	// }
-	// args := os.Args[1]
-	// data, err := parser.ParseArgs(os.Args[2:])
-	// if err != nil {
-	// 	return
-	// }
-	// fmt.Println(data)
-	// switch args {
-	// case "header":
-	// 	cli.HeaderInfo("sample.bmp")
-	// case "apply":
-	// 	// switch data {
-	// 	// case mirror
-	// 	//  	fmt.Println(" ")
-	// 	// default
-	// 	// 	fmt.Println(" ")
-	// 	fmt.Println("apply")
-	// }
-	fileheader, dibheader, _, _ := bmp.ReadBMP("sample.bmp")
+	fileheader, dibheader, pixels, _ := bmp.ReadBMP("sample.bmp")
 	// fmt.Println(fileheader)
 	// fmt.Println(dibheader)
 	// fmt.Println(pixels)
 	// fmt.Println(transform.Mirror(pixels, "v"))
-	command.PrintHeader(fileheader, dibheader)
+	// fmt.Println(pixels[0])
+	// blue := (filter.FilterBlue(pixels))
+	// fmt.Println(blue[0])
+	// fmt.Println(len(pixels))
+	blue := filter.FilterBlue(pixels)
+	bmp.WriteBMP("sample1_blue_", fileheader, dibheader, blue)
 }
