@@ -9,3 +9,16 @@ func Reverse(slice []byte) []byte {
 
 	return result
 }
+
+// // A helper to make sure values stay between 0-255
+// func Cramp(value float64) byte {
+// 	if value < 0 {
+// 		return 0
+// 	}
+
+// 	if value > 255 {
+// 		return 255
+// 	}
+
+// 	return byte(value)
+// }
