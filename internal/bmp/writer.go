@@ -1,12 +1,13 @@
 package bmp
 
 import (
+	"bitmap/internal/image"
 	"bitmap/internal/uutils"
 	"encoding/binary"
 	"os"
 )
 
-func WriteBMP(filename string, data *BMPData) error {
+func WriteBMP(filename string, fileHeader *BitmapFileHeader, DIBHeader *DIBHeader, pixels [][]image.Pixel) error {
 	// TODO менять данные в хедере в зависимости от размера матрицы
 	file, err := os.Create(filename)
 	if err != nil {
@@ -14,20 +15,21 @@ func WriteBMP(filename string, data *BMPData) error {
 	}
 	defer file.Close()
 
-	if err := binary.Write(file, binary.LittleEndian, data.FileHeader); err != nil {
+	if err := binary.Write(file, binary.LittleEndian, fileHeader); err != nil {
 		return err
 	}
-	if err := binary.Write(file, binary.LittleEndian, data.DIBHeader); err != nil {
+	if err := binary.Write(file, binary.LittleEndian, DIBHeader); err != nil {
 		return err
 	}
 
-	if len(data.ExtraHeaderBytes) > 0 {
-		if _, err := file.Write(data.ExtraHeaderBytes); err != nil {
+	if DIBHeader.DibHeaderSize > 40 {
+		extraBytes := make([]byte, DIBHeader.DibHeaderSize-40)
+		if _, err := file.Write(extraBytes); err != nil {
 			return err
 		}
 	}
 
-	respixel := uutils.Slice(data.Pixels)
+	respixel := uutils.Slice(pixels)
 
 	if _, err := file.Write(respixel); err != nil {
 		return err

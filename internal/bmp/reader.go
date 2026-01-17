@@ -1,45 +1,44 @@
 package bmp
 
 import (
+	"bitmap/internal/image"
 	"bitmap/internal/uutils"
 	"encoding/binary"
 	"io"
 	"os"
 )
 
-func ReadBMP(filename string) (*BMPData, error) {
+func ReadBMP(filename string) (*BitmapFileHeader, *DIBHeader, [][]image.Pixel, error) {
 	file, err := os.Open(filename)
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
 	defer file.Close()
 
 	if err := validate(file); err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
 
 	_, err = file.Seek(0, io.SeekStart)
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
 
 	fileHeader := &BitmapFileHeader{}
 	dibHeader := &DIBHeader{}
 
 	if err := binary.Read(file, binary.LittleEndian, fileHeader); err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
 
 	if err := binary.Read(file, binary.LittleEndian, dibHeader); err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
 
-	var extraHeaderBytes []byte
 	if dibHeader.DibHeaderSize > 40 {
-		extraBytes := int(dibHeader.DibHeaderSize - 40)
-		extraHeaderBytes = make([]byte, extraBytes)
-		if _, err := file.Read(extraHeaderBytes); err != nil {
-			return nil, err
+		extraBytes := int64(dibHeader.DibHeaderSize - 40)
+		if _, err := file.Seek(extraBytes, io.SeekCurrent); err != nil {
+			return nil, nil, nil, err
 		}
 	}
 
@@ -47,15 +46,10 @@ func ReadBMP(filename string) (*BMPData, error) {
 	TotalSize := RowSize * int(dibHeader.HeightInPixels)
 	bytes := make([]byte, TotalSize)
 	if _, err := file.Read(bytes); err != nil {
-		return nil, err
+		return nil, nil, nil, err
 	}
 
 	matrixpixel := uutils.RowSplit(bytes, RowSize, int(dibHeader.WidthInPixels))
 
-	return &BMPData{
-		FileHeader:       fileHeader,
-		DIBHeader:        dibHeader,
-		ExtraHeaderBytes: extraHeaderBytes,
-		Pixels:           matrixpixel,
-	}, nil
+	return fileHeader, dibHeader, matrixpixel, nil
 }

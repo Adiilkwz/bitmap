@@ -1,7 +1,5 @@
 package bmp
 
-import "bitmap/internal/image"
-
 type BitmapFileHeader struct {
 	FileType        [2]byte // "BM"
 	FileSizeInBytes uint32
@@ -22,11 +20,4 @@ type DIBHeader struct {
 	YPixelsPerMeter  int32
 	ColorsUsed       uint32
 	ImportantColors  uint32
-}
-
-type BMPData struct {
-	FileHeader       *BitmapFileHeader
-	DIBHeader        *DIBHeader
-	ExtraHeaderBytes []byte // Лишние байты DIB заголовка
-	Pixels           [][]image.Pixel
 }
