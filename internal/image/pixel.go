@@ -3,9 +3,9 @@ package image
 // Pixel represents a single pixel with RGB color values
 // BMP stores colors in BGR format, but we work with RGB internally
 type Pixel struct {
-	R uint8 // Red component (0-255)
-	G uint8 // Green component (0-255)
-	B uint8 // Blue component (0-255)
+	R byte // Red component (0-255)
+	G byte // Green component (0-255)
+	B byte // Blue component (0-255)
 }
 
 // NewPixel creates a new pixel with given RGB values

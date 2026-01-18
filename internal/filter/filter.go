@@ -1,41 +1,35 @@
 package filter
 
-const (
-	BlueOffset  = 0
-	GreenOffset = 1
-	RedOffset   = 2
-	Step        = 3
+import (
+	"bitmap/internal/image"
 )
 
-func FilterBlue(matrix [][]byte) {
-	for y := 0; y < len(matrix); y++ {
-		row := matrix[y]
-
-		for x := 0; x < len(row); x += Step {
-			row[x+GreenOffset] = 0
-			row[x+RedOffset] = 0
+func FilterBlue(pixels [][]image.Pixel) [][]image.Pixel {
+	for i := 0; i < len(pixels); i++ {
+		for j := 0; j < len(pixels[i]); j++ {
+			pixels[i][j].G = 0
+			pixels[i][j].R = 0
 		}
 	}
+	return pixels
 }
 
-func FilterGreen(matrix [][]byte) {
-	for y := 0; y < len(matrix); y++ {
-		row := matrix[y]
-
-		for x := 0; x < len(row); x += Step {
-			row[x+BlueOffset] = 0
-			row[x+RedOffset] = 0
+func FilterGreen(pixels [][]image.Pixel) [][]image.Pixel {
+	for i := 0; i < len(pixels); i++ {
+		for j := 0; j < len(pixels[i]); j++ {
+			pixels[i][j].B = 0
+			pixels[i][j].R = 0
 		}
 	}
+	return pixels
 }
 
-func FilterRed(matrix [][]byte) {
-	for y := 0; y < len(matrix); y++ {
-		row := matrix[y]
-
-		for x := 0; x < len(row); x += Step {
-			row[x+BlueOffset] = 0
-			row[x+GreenOffset] = 0
+func FilterRed(pixels [][]image.Pixel) [][]image.Pixel {
+	for i := 0; i < len(pixels); i++ {
+		for j := 0; j < len(pixels[i]); j++ {
+			pixels[i][j].G = 0
+			pixels[i][j].B = 0
 		}
 	}
+	return pixels
 }
