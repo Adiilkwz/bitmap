@@ -1,14 +1,18 @@
 package transform
 
 import (
-	"bitmap/internal/uutils"
+	"bitmap/internal/image"
 	"log"
 )
 
-func Mirror(matrix [][]byte, direction string) [][]byte {
+func Mirror(matrix [][]image.Pixel, direction string) [][]image.Pixel {
 	if direction == "horizontal" || direction == "h" || direction == "horizontally" || direction == "hor" {
 		for i := 0; i < len(matrix); i++ {
-			matrix[i] = uutils.Reverse(matrix[i])
+			width := len(matrix[i])
+			for j := 0; j < width/2; j++ {
+				matrix[i][j], matrix[i][width-1-j] = matrix[i][width-1-j], matrix[i][j]
+			}
+
 		}
 
 		return matrix
