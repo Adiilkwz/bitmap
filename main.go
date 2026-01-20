@@ -2,29 +2,50 @@ package main
 
 import (
 	"bitmap/internal/bmp"
-	"bitmap/internal/filter"
+	"bitmap/internal/command"
 	"fmt"
+	"log"
+	"os"
 )
 
 func main() {
-	fileHeader, DIBHeader, pixels, err := bmp.ReadBMP("bigsample.bmp")
+	args := os.Args[1:]
+
+	cmdArgs, err := command.ParseArgs(args)
 	if err != nil {
-		fmt.Println(err.Error())
+		log.Fatal(err)
 	}
-	// fmt.Println(fileheader)
-	// fmt.Println(dibheader)
-	// fmt.Println(pixels)
-	// fmt.Println(transform.Mirror(pixels, "v"))
-	// fmt.Println(pixels[0])
-	// blue := (filter.FilterBlue(pixels))
-	// fmt.Println(blue[0])
-	// fmt.Println(len(pixels))
-	// fmt.Println(pixels)
-	// blue := filter.FilterBlue(pixels)
-	// green := filter.FilterGreen(pixels)
-	mirror := filter.FilterBlur(pixels, 50)
-	// fmt.Println(blue)
-	// bmp.WriteBMP("sampleblue.bmp", fileHeader, DIBHeader, blue)
-	// bmp.WriteBMP("samplegreen.bmp", fileHeader, DIBHeader, green)
-	bmp.WriteBMP("samplered.bmp", fileHeader, DIBHeader, mirror)
+
+	subCommand := args[0]
+
+	if subCommand == "header" {
+		fileName := args[1]
+		fileHeader, dibHeader, _, err := bmp.ReadBMP(fileName)
+		if err != nil {
+			log.Fatalf("Error reading file: %v", err)
+		}
+		command.PrintHeaders(fileHeader, dibHeader)
+		return
+	}
+
+	if subCommand == "apply" {
+		bh, dh, pixels, err := bmp.ReadBMP(cmdArgs.InputFile)
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		for _, task := range cmdArgs.Tasks {
+			pixels, err = command.ApplyOperation(task.Name, pixels, task.Value)
+			if err != nil {
+				fmt.Printf("Error applying operation '%s': %v\n", task.Name, err)
+				os.Exit(1)
+			}
+		}
+
+		err = bmp.WriteBMP(cmdArgs.OutputFile, bh, dh, pixels)
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Println("Processing complete.")
+	}
 }

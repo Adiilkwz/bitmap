@@ -53,3 +53,9 @@ func Slice(data [][]image.Pixel) []byte {
 
 	return result
 }
+
+func ReverseRows(pixels [][]image.Pixel) {
+	for i, j := 0, len(pixels)-1; i < j; i, j = i+1, j-1 {
+		pixels[i], pixels[j] = pixels[j], pixels[i]
+	}
+}

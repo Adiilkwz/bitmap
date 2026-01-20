@@ -2,52 +2,39 @@ package transform
 
 import (
 	"bitmap/internal/image"
+	"log"
 	"strconv"
 )
 
-func RotateMatrix(matrix [][]image.Pixel, direction string) [][]image.Pixel {
-	// values := []string{"90", "180", "270", "left", "-90", "-180", "-270"}
-	degree := 0
-
-	switch direction {
-	case "right":
-		{
-			degree = 90
-		}
-	case "left":
-		{
-			degree = 270
-		}
-	default:
-		{
-			degree, _ = strconv.Atoi(direction)
-		}
-	}
-
-	if degree < 0 {
-		degree = 360
-	}
-	times := (degree / 90) % 4
-	if times == 0 {
+func RotateMatrix(matrix [][]image.Pixel, angle string) [][]image.Pixel {
+	if len(matrix) == 0 {
 		return matrix
 	}
-	if times == 1 {
-		matrix = Mirror(Rotate(matrix), "h")
-	}
-	if times == 2 {
-		matrix = Mirror(matrix, "v")
-	}
-	if times == 3 {
-		matrix = Mirror(Rotate(Mirror(matrix, "v")), "h")
-	}
 
-	return matrix
+	number, _ := strconv.Atoi(angle)
+	degree := (number + 360) % 360
+
+	switch degree {
+	case 90:
+		return rotate90(matrix)
+	case 180:
+		return rotate90(rotate90(matrix))
+	case 270:
+		return rotate90(rotate90(rotate90(matrix)))
+	case 0:
+		return matrix
+	default:
+		log.Printf("Warning: angle %s not supported, returning original", angle)
+		return matrix
+	}
 }
 
-func Rotate(matrix [][]image.Pixel) [][]image.Pixel {
-	column := len(matrix)
-	row := len(matrix[0])
+func rotate90(matrix [][]image.Pixel) [][]image.Pixel {
+	row := len(matrix)
+	column := len(matrix[0])
+
 	newMatrix := make([][]image.Pixel, column)
+
 	for i := 0; i < len(newMatrix); i++ {
 		newMatrix[i] = make([]image.Pixel, row)
 	}

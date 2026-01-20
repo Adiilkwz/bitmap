@@ -15,13 +15,13 @@ func WriteBMP(filename string, fileHeader *BitmapFileHeader, DIBHeader *DIBHeade
 	}
 	defer file.Close()
 
+	DIBHeader.UpdateHeader(fileHeader, pixels)
 	if err := binary.Write(file, binary.LittleEndian, fileHeader); err != nil {
 		return err
 	}
 	if err := binary.Write(file, binary.LittleEndian, DIBHeader); err != nil {
 		return err
 	}
-
 	if DIBHeader.DibHeaderSize > 40 {
 		extraBytes := make([]byte, DIBHeader.DibHeaderSize-40)
 		if _, err := file.Write(extraBytes); err != nil {
@@ -29,6 +29,7 @@ func WriteBMP(filename string, fileHeader *BitmapFileHeader, DIBHeader *DIBHeade
 		}
 	}
 
+	uutils.ReverseRows(pixels)
 	respixel := uutils.Slice(pixels)
 
 	if _, err := file.Write(respixel); err != nil {

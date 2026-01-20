@@ -50,6 +50,7 @@ func ReadBMP(filename string) (*BitmapFileHeader, *DIBHeader, [][]image.Pixel, e
 	}
 
 	matrixpixel := uutils.RowSplit(bytes, RowSize, int(dibHeader.WidthInPixels))
+	uutils.ReverseRows(matrixpixel)
 
 	return fileHeader, dibHeader, matrixpixel, nil
 }

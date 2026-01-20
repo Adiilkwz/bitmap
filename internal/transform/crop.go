@@ -30,6 +30,9 @@ func Crop(matrix [][]image.Pixel, params string) [][]image.Pixel {
 
 		resultWidth = width
 		resultHeight = height
+		if resultHeight+offsetY > len(matrix[0]) || resultWidth+offsetX > len(matrix) {
+			log.Fatal("Error ")
+		}
 	}
 
 	if len(values) == 2 {
