@@ -64,3 +64,72 @@ func FilterNegative(pixels [][]image.Pixel) [][]image.Pixel {
 
 	return pixels
 }
+
+func FilterPixelate(pixels [][]image.Pixel, blockSize ...int) [][]image.Pixel {
+	finalSize := 20
+
+	if len(blockSize) > 0 {
+		finalSize = blockSize[0]
+	}
+
+	if finalSize <= 0 {
+		finalSize = 1
+	}
+
+	height := len(pixels)
+	width := len(pixels[0])
+
+	for i := 0; i < height; i += finalSize {
+		for j := 0; j < width; j += finalSize {
+			anchorColor := pixels[i][j]
+
+			for by := 0; by < finalSize; by++ {
+				for bx := 0; bx < finalSize; bx++ {
+					targetY := i + by
+					targetX := j + bx
+
+					if targetY < height && targetX < width {
+						pixels[targetY][targetX] = anchorColor
+					}
+				}
+			}
+		}
+	}
+
+	return pixels
+}
+
+// func FilterBlur(pixels [][]image.Pixel) [][]image.Pixel {
+// 	height := len(pixels)
+// 	width := len(pixels[0])
+
+// 	original := make([][]image.Pixel, height)
+
+// 	for i := range pixels {
+// 		original[i] = make([]image.Pixel, len(pixels[i]))
+// 		copy(original[i], pixels[i])
+// 	}
+
+// 	for y := 0; y < height; y++ {
+// 		for x := 0; x < width; x++ {
+// 			var rSum, gSum, bSum, count int
+
+// 			for dy := -1; dy <= 1; dy++ {
+// 				for dx := -1; dx <= 1; dx++ {
+// 					ny, nx := y+dy, x+dx
+
+// 					if ny >= 0 && ny < height && nx >= 0 && nx < width {
+// 						rSum += int(original[ny][nx].R)
+// 						gSum += int(original[ny][nx].G)
+// 						bSum += int(original[ny][nx].B)
+// 						count++
+// 					}
+// 				}
+// 			}
+// 			pixels[y][x].R = uint8(rSum / count)
+// 			pixels[y][x].G = uint8(gSum / count)
+// 			pixels[y][x].B = uint8(bSum / count)
+// 		}
+// 	}
+// 	return pixels
+// }
