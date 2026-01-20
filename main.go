@@ -7,7 +7,7 @@ import (
 )
 
 func main() {
-	fileHeader, DIBHeader, pixels, err := bmp.ReadBMP("sample.bmp")
+	fileHeader, DIBHeader, pixels, err := bmp.ReadBMP("bigsample.bmp")
 	if err != nil {
 		fmt.Println(err.Error())
 	}
@@ -22,9 +22,9 @@ func main() {
 	// fmt.Println(pixels)
 	// blue := filter.FilterBlue(pixels)
 	// green := filter.FilterGreen(pixels)
-	red := filter.FilterRed(pixels)
+	mirror := filter.FilterBlur(pixels, 50)
 	// fmt.Println(blue)
 	// bmp.WriteBMP("sampleblue.bmp", fileHeader, DIBHeader, blue)
 	// bmp.WriteBMP("samplegreen.bmp", fileHeader, DIBHeader, green)
-	bmp.WriteBMP("samplered.bmp", fileHeader, DIBHeader, red)
+	bmp.WriteBMP("samplered.bmp", fileHeader, DIBHeader, mirror)
 }

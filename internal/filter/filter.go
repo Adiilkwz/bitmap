@@ -99,6 +99,107 @@ func FilterPixelate(pixels [][]image.Pixel, blockSize ...int) [][]image.Pixel {
 	return pixels
 }
 
+func FilterBlur(pixels [][]image.Pixel, radius int) [][]image.Pixel {
+	temp := horizontalBlur(pixels, radius)
+	return verticalBlur(temp, radius)
+}
+
+func horizontalBlur(pixels [][]image.Pixel, radius int) [][]image.Pixel {
+	height := len(pixels)
+	width := len(pixels[0])
+	result := make([][]image.Pixel, height)
+
+	for i := 0; i < height; i++ {
+		result[i] = make([]image.Pixel, width)
+
+		var sumR, sumG, sumB int
+		var count int
+
+		for k := -radius; k <= radius; k++ {
+			if k >= 0 && k < width {
+				sumR += int(pixels[i][k].R)
+				sumG += int(pixels[i][k].G)
+				sumB += int(pixels[i][k].B)
+				count++
+			}
+		}
+		result[i][0] = image.NewPixel(uint8(sumR/count), uint8(sumG/count), uint8(sumB/count))
+
+		for j := 1; j < width; j++ {
+			leftIdx := j - radius - 1
+			if leftIdx >= 0 {
+				sumR -= int(pixels[i][leftIdx].R)
+				sumG -= int(pixels[i][leftIdx].G)
+				sumB -= int(pixels[i][leftIdx].B)
+				count--
+			}
+
+			rightIdx := j + radius
+			if rightIdx < width {
+				sumR += int(pixels[i][rightIdx].R)
+				sumG += int(pixels[i][rightIdx].G)
+				sumB += int(pixels[i][rightIdx].B)
+				count++
+			}
+
+			result[i][j] = image.NewPixel(uint8(sumR/count), uint8(sumG/count), uint8(sumB/count))
+		}
+	}
+
+	return result
+}
+
+func verticalBlur(pixels [][]image.Pixel, radius int) [][]image.Pixel {
+	height := len(pixels)
+	width := len(pixels[0])
+	result := make([][]image.Pixel, height)
+
+	for i := 0; i < height; i++ {
+		result[i] = make([]image.Pixel, width)
+	}
+
+	for j := 0; j < width; j++ {
+		var sumR, sumG, sumB int
+		var count int
+
+		// Инициализация для первого пикселя
+		for k := -radius; k <= radius; k++ {
+			if k >= 0 && k < height {
+				sumR += int(pixels[k][j].R)
+				sumG += int(pixels[k][j].G)
+				sumB += int(pixels[k][j].B)
+				count++
+			}
+		}
+		result[0][j] = image.NewPixel(uint8(sumR/count), uint8(sumG/count), uint8(sumB/count))
+
+		// Скользящее окно для остальных пикселей
+		for i := 1; i < height; i++ {
+			// Убираем верхний пиксель
+			topIdx := i - radius - 1
+			if topIdx >= 0 {
+				sumR -= int(pixels[topIdx][j].R)
+				sumG -= int(pixels[topIdx][j].G)
+				sumB -= int(pixels[topIdx][j].B)
+				count--
+			}
+
+			// Добавляем нижний пиксель
+			bottomIdx := i + radius
+			if bottomIdx < height {
+				sumR += int(pixels[bottomIdx][j].R)
+				sumG += int(pixels[bottomIdx][j].G)
+				sumB += int(pixels[bottomIdx][j].B)
+				count++
+			}
+
+			result[i][j] = image.NewPixel(uint8(sumR/count), uint8(sumG/count), uint8(sumB/count))
+		}
+	}
+
+	return result
+}
+
 // func FilterBlur(pixels [][]image.Pixel) [][]image.Pixel {
 // 	height := len(pixels)
 // 	width := len(pixels[0])
