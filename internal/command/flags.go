@@ -112,6 +112,9 @@ func handleApply(args []string) (*CommandArgs, error) {
 
 	cmdArgs.InputFile = args[len(args)-2]
 	cmdArgs.OutputFile = args[len(args)-1]
+	if !strings.HasSuffix(cmdArgs.OutputFile, "bmp") {
+		return nil, fmt.Errorf("Error: the file must be bmp format (example.bmp)")
+	}
 
 	for i := 0; i < len(args)-2; i++ {
 		arg := args[i]
