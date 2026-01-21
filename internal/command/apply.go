@@ -12,13 +12,7 @@ func ApplyOperation(op string, pixels [][]image.Pixel, params string) ([][]image
 	case "mirror":
 		return transform.Mirror(pixels, params), nil
 	case "rotate":
-		angle := params
-		if params == "right" {
-			angle = "90"
-		} else if params == "left" {
-			angle = "270"
-		}
-		return transform.RotateMatrix(pixels, angle), nil
+		return transform.RotateMatrix(pixels, params), nil
 	case "crop":
 		return transform.Crop(pixels, params), nil
 	case "filter":
@@ -43,7 +37,7 @@ func applyFilter(pixels [][]image.Pixel, name string) ([][]image.Pixel, error) {
 	case "pixelate":
 		return filter.FilterPixelate(pixels), nil
 	case "blur":
-		return filter.FilterBlur(pixels, 30), nil
+		return filter.FilterBlur(pixels), nil
 	default:
 		return nil, fmt.Errorf("invalid filter value: %s", name)
 	}

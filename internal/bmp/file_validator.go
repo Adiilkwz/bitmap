@@ -14,12 +14,12 @@ func validate(file *os.File) error {
 		return err
 	}
 
-	err = validateFileSize(fileContent)
+	err = validateSignature(fileContent)
 	if err != nil {
 		return err
 	}
 
-	err = validateSignature(fileContent)
+	err = validateFileSize(fileContent)
 	if err != nil {
 		return err
 	}
@@ -66,7 +66,7 @@ func validateFileSize(data []byte) error {
 }
 
 func validateSignature(data []byte) error {
-	if data[0] != 0x42 || data[1] != 0x4D {
+	if string(data[0:2]) != "BM" {
 		return internal.ErrInvalidSignature
 	}
 

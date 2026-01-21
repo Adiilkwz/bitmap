@@ -105,14 +105,16 @@ func handleHeader(args []string) {
 
 func handleApply(args []string) (*CommandArgs, error) {
 	if len(args) < 2 {
-		fmt.Println("Error: apply requires source and output files")
-		fmt.Println(ApplyHelp)
-		os.Exit(1)
+		return nil, fmt.Errorf("Error: apply requires source and output files")
 	}
 
 	cmdArgs := &CommandArgs{}
 
-	for _, arg := range args {
+	cmdArgs.InputFile = args[len(args)-2]
+	cmdArgs.OutputFile = args[len(args)-1]
+
+	for i := 0; i < len(args)-2; i++ {
+		arg := args[i]
 		if strings.HasPrefix(arg, "--") {
 			if strings.Contains(arg, "=") {
 				parts := strings.SplitN(strings.TrimPrefix(arg, "--"), "=", 2)
@@ -121,7 +123,7 @@ func handleApply(args []string) (*CommandArgs, error) {
 					Value: strings.Trim(parts[1], "\"'"),
 				})
 			} else {
-				return nil, fmt.Errorf("invalid operation format: %s (expected --op=val)", arg)
+				return nil, fmt.Errorf("invalid flag format: %s", arg)
 			}
 		} else if strings.HasPrefix(arg, "-") {
 			if strings.Contains(arg, "=") {
@@ -131,11 +133,10 @@ func handleApply(args []string) (*CommandArgs, error) {
 					Value: strings.Trim(parts[1], "\"'"),
 				})
 			} else {
-				return nil, fmt.Errorf("invalid operation format: %s (expected --op=val)", arg)
+				return nil, fmt.Errorf("invalid flag format: %s", arg)
 			}
 		} else {
-			cmdArgs.InputFile = cmdArgs.OutputFile
-			cmdArgs.OutputFile = strings.Trim(arg, "\"'")
+			return nil, fmt.Errorf("unexpected argument: %s (you forget '--', '-')", arg)
 		}
 	}
 

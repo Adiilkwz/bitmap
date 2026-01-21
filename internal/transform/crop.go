@@ -2,6 +2,7 @@ package transform
 
 import (
 	"bitmap/internal/image"
+	"fmt"
 	"log"
 	"strconv"
 	"strings"
@@ -13,9 +14,21 @@ func Crop(matrix [][]image.Pixel, params string) [][]image.Pixel {
 	}
 
 	values := strings.Split(params, "-")
+	fmt.Println(len(values))
+	if !(len(values) == 2 || len(values) == 4) {
+		log.Fatal("Error too many values")
+	}
 
-	offsetX, _ := strconv.Atoi(values[0])
-	offsetY, _ := strconv.Atoi(values[1])
+	offsetX, errX := strconv.Atoi(values[0])
+	offsetY, errY := strconv.Atoi(values[1])
+
+	if errX != nil {
+		log.Fatal(errX)
+	}
+
+	if errY != nil {
+		log.Fatal(errY)
+	}
 
 	if offsetX < 0 || offsetY < 0 {
 		log.Fatal("Error: offsetX or offsetY cant be negative")
@@ -38,8 +51,13 @@ func Crop(matrix [][]image.Pixel, params string) [][]image.Pixel {
 	if len(values) == 2 {
 		resultHeight = len(matrix) - offsetY
 		resultWidth = len(matrix[0]) - offsetX
+
+		if resultHeight < 0 || resultWidth < 0 {
+			log.Fatal("Height or widdth cant be negative")
+		}
 	}
 
+	fmt.Println(resultHeight)
 	result := make([][]image.Pixel, resultHeight)
 
 	for i := 0; i < resultHeight; i++ {

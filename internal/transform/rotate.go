@@ -11,10 +11,20 @@ func RotateMatrix(matrix [][]image.Pixel, angle string) [][]image.Pixel {
 		return matrix
 	}
 
-	number, _ := strconv.Atoi(angle)
+	if angle == "left" {
+		return rotate90(rotate90(rotate90(matrix)))
+	} else if angle == "right" {
+		return rotate90(matrix)
+	}
+
+	number, err := strconv.Atoi(angle)
+	if err != nil {
+		log.Fatal("right (clockwise), 90, 180, 270, left, -90, -180, -270.")
+	}
 	degree := (number + 360) % 360
 
 	switch degree {
+
 	case 90:
 		return rotate90(matrix)
 	case 180:
