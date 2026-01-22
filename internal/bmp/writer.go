@@ -8,7 +8,6 @@ import (
 )
 
 func WriteBMP(filename string, fileHeader *BitmapFileHeader, DIBHeader *DIBHeader, pixels [][]image.Pixel) error {
-	// TODO менять данные в хедере в зависимости от размера матрицы
 	file, err := os.Create(filename)
 	if err != nil {
 		return err

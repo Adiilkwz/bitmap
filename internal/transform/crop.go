@@ -2,7 +2,6 @@ package transform
 
 import (
 	"bitmap/internal/image"
-	"fmt"
 	"log"
 	"strconv"
 	"strings"
@@ -14,7 +13,6 @@ func Crop(matrix [][]image.Pixel, params string) [][]image.Pixel {
 	}
 
 	values := strings.Split(params, "-")
-	fmt.Println(len(values))
 	if !(len(values) == 2 || len(values) == 4) {
 		log.Fatal("Error too many values")
 	}
@@ -57,7 +55,6 @@ func Crop(matrix [][]image.Pixel, params string) [][]image.Pixel {
 		}
 	}
 
-	fmt.Println(resultHeight)
 	result := make([][]image.Pixel, resultHeight)
 
 	for i := 0; i < resultHeight; i++ {
