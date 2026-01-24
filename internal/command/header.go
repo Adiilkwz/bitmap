@@ -1,8 +1,9 @@
 package command
 
 import (
-	"bitmap/internal/bmp"
 	"fmt"
+
+	"bitmap/internal/bmp"
 )
 
 func PrintHeaders(fileHeader *bmp.BitmapFileHeader, dibHeader *bmp.DIBHeader) {

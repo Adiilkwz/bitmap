@@ -1,11 +1,12 @@
 package main
 
 import (
-	"bitmap/internal/bmp"
-	"bitmap/internal/command"
 	"fmt"
 	"log"
 	"os"
+
+	"bitmap/internal/bmp"
+	"bitmap/internal/command"
 )
 
 func main() {

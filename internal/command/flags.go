@@ -1,11 +1,12 @@
 package command
 
 import (
-	"bitmap/internal/bmp"
-	"bitmap/internal/uutils"
 	"fmt"
 	"os"
 	"strings"
+
+	"bitmap/internal/bmp"
+	"bitmap/internal/uutils"
 )
 
 // Task описывает одну операцию в цепочке

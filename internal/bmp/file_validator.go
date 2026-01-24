@@ -1,12 +1,13 @@
 package bmp
 
 import (
-	"bitmap/internal"
 	"encoding/binary"
 	"io"
 	"math"
 	"os"
 	"strings"
+
+	"bitmap/internal"
 )
 
 func validate(file *os.File) error {

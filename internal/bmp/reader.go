@@ -1,11 +1,12 @@
 package bmp
 
 import (
-	"bitmap/internal/image"
-	"bitmap/internal/uutils"
 	"encoding/binary"
 	"io"
 	"os"
+
+	"bitmap/internal/image"
+	"bitmap/internal/uutils"
 )
 
 func ReadBMP(filename string) (*BitmapFileHeader, *DIBHeader, [][]image.Pixel, error) {

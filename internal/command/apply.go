@@ -1,11 +1,12 @@
 package command
 
 import (
+	"fmt"
+
 	"bitmap/internal"
 	"bitmap/internal/filter"
 	"bitmap/internal/image"
 	"bitmap/internal/transform"
-	"fmt"
 )
 
 func ApplyOperation(op string, pixels [][]image.Pixel, params string) ([][]image.Pixel, error) {

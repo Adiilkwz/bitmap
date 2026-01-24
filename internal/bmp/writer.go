@@ -1,10 +1,11 @@
 package bmp
 
 import (
-	"bitmap/internal/image"
-	"bitmap/internal/uutils"
 	"encoding/binary"
 	"os"
+
+	"bitmap/internal/image"
+	"bitmap/internal/uutils"
 )
 
 func WriteBMP(filename string, fileHeader *BitmapFileHeader, DIBHeader *DIBHeader, pixels [][]image.Pixel) error {

@@ -1,10 +1,11 @@
 package transform
 
 import (
-	"bitmap/internal"
-	"bitmap/internal/image"
 	"fmt"
 	"strconv"
+
+	"bitmap/internal"
+	"bitmap/internal/image"
 )
 
 func RotateMatrix(matrix [][]image.Pixel, angle string) ([][]image.Pixel, error) {
