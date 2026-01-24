@@ -36,8 +36,16 @@ func Crop(matrix [][]image.Pixel, params string) ([][]image.Pixel, error) {
 	var resultWidth int
 
 	if len(values) == 4 {
-		width, _ := strconv.Atoi(values[2])
-		height, _ := strconv.Atoi(values[3])
+		width, errX := strconv.Atoi(values[2])
+		height, errY := strconv.Atoi(values[3])
+
+		if errX != nil {
+			return nil, errX
+		}
+
+		if errY != nil {
+			return nil, errY
+		}
 
 		resultWidth = width
 		resultHeight = height
