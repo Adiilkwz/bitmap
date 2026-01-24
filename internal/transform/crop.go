@@ -1,12 +1,11 @@
 package transform
 
 import (
+	"bitmap/internal"
+	"bitmap/internal/image"
 	"fmt"
 	"strconv"
 	"strings"
-
-	"bitmap/internal"
-	"bitmap/internal/image"
 )
 
 func Crop(matrix [][]image.Pixel, params string) ([][]image.Pixel, error) {
@@ -62,6 +61,10 @@ func Crop(matrix [][]image.Pixel, params string) ([][]image.Pixel, error) {
 	if len(values) == 2 {
 		resultHeight = len(matrix) - offsetY
 		resultWidth = len(matrix[0]) - offsetX
+
+		if offsetX >= len(matrix[0]) || offsetY >= len(matrix) {
+			return nil, fmt.Errorf("offsetX and offsetY can't equal or more than  width and height")
+		}
 
 		if resultHeight < 0 || resultWidth < 0 {
 			return nil, internal.ErrNegativeSize
