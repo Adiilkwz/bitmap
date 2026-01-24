@@ -1,11 +1,12 @@
 package transform
 
 import (
-	"bitmap/internal"
-	"bitmap/internal/image"
 	"fmt"
 	"strconv"
 	"strings"
+
+	"bitmap/internal"
+	"bitmap/internal/image"
 )
 
 func Crop(matrix [][]image.Pixel, params string) ([][]image.Pixel, error) {
@@ -53,6 +54,8 @@ func Crop(matrix [][]image.Pixel, params string) ([][]image.Pixel, error) {
 
 		resultWidth = width
 		resultHeight = height
+		fmt.Print(len(matrix))
+		fmt.Print(len(matrix[0]))
 		if resultHeight+offsetY > len(matrix) || resultWidth+offsetX > len(matrix[0]) {
 			return nil, internal.ErrCropOutOfImage
 		}
