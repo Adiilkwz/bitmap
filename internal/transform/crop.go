@@ -1,6 +1,7 @@
 package transform
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 
@@ -47,10 +48,13 @@ func Crop(matrix [][]image.Pixel, params string) ([][]image.Pixel, error) {
 		if errY != nil {
 			return nil, errY
 		}
+		if width == 0 || height == 0 {
+			return nil, fmt.Errorf("Width and Height can't be 0")
+		}
 
 		resultWidth = width
 		resultHeight = height
-		if resultHeight+offsetY > len(matrix[0]) || resultWidth+offsetX > len(matrix) {
+		if resultHeight+offsetY > len(matrix) || resultWidth+offsetX > len(matrix[0]) {
 			return nil, internal.ErrCropOutOfImage
 		}
 	}
