@@ -1,41 +1,41 @@
 package transform
 
 import (
+	"bitmap/internal"
 	"bitmap/internal/image"
-	"log"
+	"fmt"
 	"strconv"
 )
 
-func RotateMatrix(matrix [][]image.Pixel, angle string) [][]image.Pixel {
+func RotateMatrix(matrix [][]image.Pixel, angle string) ([][]image.Pixel, error) {
 	if len(matrix) == 0 {
-		return matrix
+		return matrix, nil
 	}
 
 	if angle == "left" {
-		return rotate90(rotate90(rotate90(matrix)))
+		return rotate90(rotate90(rotate90(matrix))), nil
 	} else if angle == "right" {
-		return rotate90(matrix)
+		return rotate90(matrix), nil
 	}
 
 	number, err := strconv.Atoi(angle)
 	if err != nil {
-		log.Fatal("right (clockwise), 90, 180, 270, left, -90, -180, -270.")
+		return nil, fmt.Errorf("%w\n%w", err, internal.ErrInvalidAngle)
 	}
 	degree := (number + 360) % 360
 
 	switch degree {
 
 	case 90:
-		return rotate90(matrix)
+		return rotate90(matrix), nil
 	case 180:
-		return rotate90(rotate90(matrix))
+		return rotate90(rotate90(matrix)), nil
 	case 270:
-		return rotate90(rotate90(rotate90(matrix)))
+		return rotate90(rotate90(rotate90(matrix))), nil
 	case 0:
-		return matrix
+		return matrix, nil
 	default:
-		log.Printf("Warning: angle %s not supported, returning original", angle)
-		return matrix
+		return nil, internal.ErrUnsoportedAngle
 	}
 }
 

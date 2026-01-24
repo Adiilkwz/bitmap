@@ -1,11 +1,11 @@
 package transform
 
 import (
+	"bitmap/internal"
 	"bitmap/internal/image"
-	"log"
 )
 
-func Mirror(matrix [][]image.Pixel, direction string) [][]image.Pixel {
+func Mirror(matrix [][]image.Pixel, direction string) ([][]image.Pixel, error) {
 	if direction == "horizontal" || direction == "h" || direction == "horizontally" || direction == "hor" {
 		for i := 0; i < len(matrix); i++ {
 			width := len(matrix[i])
@@ -15,7 +15,7 @@ func Mirror(matrix [][]image.Pixel, direction string) [][]image.Pixel {
 
 		}
 
-		return matrix
+		return matrix, nil
 	}
 
 	if direction == "vertical" || direction == "v" || direction == "vertically" || direction == "ver" {
@@ -25,9 +25,8 @@ func Mirror(matrix [][]image.Pixel, direction string) [][]image.Pixel {
 			j--
 		}
 
-		return matrix
+		return matrix, nil
 	}
 
-	log.Fatal("Error: Didn`t provided a direction to rotating")
-	return nil
+	return nil, internal.ErrNoRotatingDirecton
 }

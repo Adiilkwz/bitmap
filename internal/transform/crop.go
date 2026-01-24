@@ -1,35 +1,35 @@
 package transform
 
 import (
+	"bitmap/internal"
 	"bitmap/internal/image"
-	"log"
 	"strconv"
 	"strings"
 )
 
-func Crop(matrix [][]image.Pixel, params string) [][]image.Pixel {
+func Crop(matrix [][]image.Pixel, params string) ([][]image.Pixel, error) {
 	if len(params) == 0 {
-		log.Fatal("Error: not provided params for crop")
+		return nil, internal.ErrNoParamsCrop
 	}
 
 	values := strings.Split(params, "-")
 	if !(len(values) == 2 || len(values) == 4) {
-		log.Fatal("Error too many values")
+		return nil, internal.ErrTooManyParams
 	}
 
 	offsetX, errX := strconv.Atoi(values[0])
 	offsetY, errY := strconv.Atoi(values[1])
 
 	if errX != nil {
-		log.Fatal(errX)
+		return nil, errX
 	}
 
 	if errY != nil {
-		log.Fatal(errY)
+		return nil, errY
 	}
 
 	if offsetX < 0 || offsetY < 0 {
-		log.Fatal("Error: offsetX or offsetY cant be negative")
+		return nil, internal.ErrNegativeOffset
 	}
 
 	var resultHeight int
@@ -42,7 +42,7 @@ func Crop(matrix [][]image.Pixel, params string) [][]image.Pixel {
 		resultWidth = width
 		resultHeight = height
 		if resultHeight+offsetY > len(matrix[0]) || resultWidth+offsetX > len(matrix) {
-			log.Fatal("Error ")
+			return nil, internal.ErrCropOutOfImage
 		}
 	}
 
@@ -51,7 +51,7 @@ func Crop(matrix [][]image.Pixel, params string) [][]image.Pixel {
 		resultWidth = len(matrix[0]) - offsetX
 
 		if resultHeight < 0 || resultWidth < 0 {
-			log.Fatal("Height or widdth cant be negative")
+			return nil, internal.ErrNegativeSize
 		}
 	}
 
@@ -61,5 +61,5 @@ func Crop(matrix [][]image.Pixel, params string) [][]image.Pixel {
 		result[i] = matrix[offsetY+i][offsetX : offsetX+resultWidth]
 	}
 
-	return result
+	return result, nil
 }

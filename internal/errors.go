@@ -15,3 +15,33 @@ var (
 	ErrFileTooLarge         = errors.New("image is too large")
 	ErrInvalidOffset        = errors.New("invalid offset. must be >= 54 and <= file size")
 )
+
+// Crop Function Errors
+var (
+	ErrNoParamsCrop   = errors.New("Error: not provided params for crop")
+	ErrTooManyParams  = errors.New("Error too many values")
+	ErrNegativeOffset = errors.New("Error: offsetX or offsetY cant be negative")
+	ErrCropOutOfImage = errors.New("Error: cant crop out of image")
+	ErrNegativeSize   = errors.New("Height or widdth cant be negative")
+)
+
+// Rotate Function Errors
+var (
+	ErrInvalidAngle    = errors.New("right (clockwise), 90, 180, 270, left, -90, -180, -270.")
+	ErrUnsoportedAngle = errors.New("Error: angle is not supported")
+)
+
+// Mirror Function Errors
+var (
+	ErrNoRotatingDirecton = errors.New("Error: Didn`t provided a direction to rotating")
+)
+
+// Filter Functions Errors
+var (
+	ErrInvalidFilterValue = errors.New("invalid filter value")
+)
+
+// Apply Errors
+var (
+	ErrUknownOperator = errors.New("unknown operation")
+)

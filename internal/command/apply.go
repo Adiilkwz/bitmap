@@ -1,6 +1,7 @@
 package command
 
 import (
+	"bitmap/internal"
 	"bitmap/internal/filter"
 	"bitmap/internal/image"
 	"bitmap/internal/transform"
@@ -8,18 +9,23 @@ import (
 )
 
 func ApplyOperation(op string, pixels [][]image.Pixel, params string) ([][]image.Pixel, error) {
+	var result [][]image.Pixel
+	var err error
+
 	switch op {
 	case "mirror":
-		return transform.Mirror(pixels, params), nil
+		result, err = transform.Mirror(pixels, params)
 	case "rotate":
-		return transform.RotateMatrix(pixels, params), nil
+		result, err = transform.RotateMatrix(pixels, params)
 	case "crop":
-		return transform.Crop(pixels, params), nil
+		result, err = transform.Crop(pixels, params)
 	case "filter":
-		return applyFilter(pixels, params)
+		result, err = applyFilter(pixels, params)
 	default:
-		return nil, fmt.Errorf("unknown operation: %s", op)
+		return nil, fmt.Errorf("%w: %s", internal.ErrUknownOperator, op)
 	}
+
+	return result, err
 }
 
 func applyFilter(pixels [][]image.Pixel, name string) ([][]image.Pixel, error) {
@@ -39,6 +45,6 @@ func applyFilter(pixels [][]image.Pixel, name string) ([][]image.Pixel, error) {
 	case "blur":
 		return filter.FilterBlur(pixels), nil
 	default:
-		return nil, fmt.Errorf("invalid filter value: %s", name)
+		return nil, fmt.Errorf("%w: %s", internal.ErrInvalidFilterValue, name)
 	}
 }
