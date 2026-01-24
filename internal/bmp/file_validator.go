@@ -6,6 +6,7 @@ import (
 	"io"
 	"math"
 	"os"
+	"strings"
 )
 
 func validate(file *os.File) error {
@@ -115,4 +116,11 @@ func ValidatePixelDataOffset(data []byte) error {
 	}
 
 	return nil
+}
+
+func ChechBmpFile(input, output string) bool {
+	if !strings.HasSuffix(input, "bmp") || !strings.HasSuffix(output, "bmp") {
+		return true
+	}
+	return false
 }

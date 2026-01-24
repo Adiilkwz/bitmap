@@ -1,6 +1,8 @@
 package command
 
 import (
+	"bitmap/internal/bmp"
+	"bitmap/internal/uutils"
 	"fmt"
 	"os"
 	"strings"
@@ -38,8 +40,8 @@ Description:
 The options are:
   -h, --help    prints program usage information
   --mirror=     horizontal, vertical
-  --rotate=     right, left, 180
-  --filter=     negative, blue, red, green
+  --rotate=     right, left, 90, 180, 270, -90, -180, -270 
+  --filter=     blue, red, green, negative, grayscale, pixelate, blur 
   --crop=       <x>-<y>-<width>-<height>`
 )
 
@@ -51,7 +53,8 @@ func ParseArgs(args []string) (*CommandArgs, error) {
 
 	subCommand := args[0]
 
-	if subCommand == "-h" || subCommand == "--help" || subCommand == "--helps" || subCommand == "-help" || subCommand == "--h" || subCommand == "-helps" {
+	if subCommand == "-h" || subCommand == "--help" || subCommand == "--helps" ||
+		subCommand == "-help" || subCommand == "--h" || subCommand == "-helps" {
 		fmt.Println(GeneralHelp)
 		os.Exit(0)
 	}
@@ -62,7 +65,7 @@ func ParseArgs(args []string) (*CommandArgs, error) {
 			fmt.Println(HeaderHelp)
 			os.Exit(1)
 		}
-		if containsHelp(args[1]) {
+		if uutils.ContainsHelp(args[1]) {
 			fmt.Println(HeaderHelp)
 			os.Exit(0)
 		}
@@ -73,7 +76,7 @@ func ParseArgs(args []string) (*CommandArgs, error) {
 			fmt.Println(ApplyHelp)
 			os.Exit(1)
 		}
-		if containsHelp(args[1]) {
+		if uutils.ContainsHelp(args[1]) {
 			fmt.Println(ApplyHelp)
 			os.Exit(0)
 		}
@@ -85,14 +88,6 @@ func ParseArgs(args []string) (*CommandArgs, error) {
 		os.Exit(1)
 	}
 	return nil, fmt.Errorf("Error")
-}
-
-func containsHelp(args string) bool {
-	if args == "-h" || args == "--help" || args == "--helps" || args == "-help" || args == "--h" || args == "-helps" {
-		return true
-	}
-
-	return false
 }
 
 func handleHeader(args []string) {
@@ -112,7 +107,7 @@ func handleApply(args []string) (*CommandArgs, error) {
 
 	cmdArgs.InputFile = args[len(args)-2]
 	cmdArgs.OutputFile = args[len(args)-1]
-	if !strings.HasSuffix(cmdArgs.OutputFile, "bmp") {
+	if bmp.ChechBmpFile(cmdArgs.InputFile, cmdArgs.OutputFile) {
 		return nil, fmt.Errorf("Error: the file must be bmp format (example.bmp)")
 	}
 

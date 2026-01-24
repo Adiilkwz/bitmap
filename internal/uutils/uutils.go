@@ -59,3 +59,11 @@ func ReverseRows(pixels [][]image.Pixel) {
 		pixels[i], pixels[j] = pixels[j], pixels[i]
 	}
 }
+
+func ContainsHelp(args string) bool {
+	if args == "-h" || args == "--help" || args == "--helps" || args == "-help" || args == "--h" || args == "-helps" {
+		return true
+	}
+
+	return false
+}
